@@ -30,3 +30,7 @@ After a deploy, the user types `/reload` in the game. A deploy from `main` skips
 - Only `Init.lua` touches events, saved variables and real network APIs. The other modules take their dependencies as arguments, so the tests can run several stores and a fake network in one Lua state.
 - Forever has no global `SendChatMessage` or `GetItemInfo`. Use `C_ChatInfo.SendChatMessage` and `C_Item.GetItemInfo`.
 - In wowless, `EditBox:SetText` does not fire `OnTextChanged`, and edit-box focus is not tracked. The UI tests call those handlers directly.
+
+## Names on WoW Forever
+
+A character is a first name plus a surname, unique in the region. Never assume a name has the form `Name-Realm`, and never assume it has no realm, because the client can add a hidden internal realm such as `CAMWOWEU5Realm4PvP` or leave it out. `UnitName("player")` alone is only the first name. Don't use `Ambiguate`, and don't compare `UnitName("player")` with a sender name. The full rule is in the `wow-workspace` hub's `CLAUDE.md`, under "Names on WoW Forever".
